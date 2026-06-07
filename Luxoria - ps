@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUXORIA - PS | Growtopia Private Server</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#03030a;--panel:rgba(8,8,20,0.9);
+  --gold:#d4a017;--gold2:#f0c040;
+  --red2:#e74c3c;--purple:#6a1fd0;--accent:#9b59ff;
+  --white:#ede8ff;--border:rgba(212,160,23,0.28);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Rajdhani',sans-serif;overflow-x:hidden}
+
+/* BG */
+.bg-fixed{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 100%,rgba(192,57,43,.11) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 100% 100%,rgba(60,20,100,.16) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 50% 0%,rgba(212,160,23,.04) 0%,transparent 55%),
+    #03030a;
+}
+.bg-grid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(212,160,23,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(212,160,23,.025) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.ptc{position:fixed;border-radius:50%;pointer-events:none;z-index:1;animation:pfloat linear infinite}
+@keyframes pfloat{
+  0%{transform:translateY(105vh) rotate(0deg);opacity:0}
+  8%{opacity:.7}90%{opacity:.2}
+  100%{transform:translateY(-60px) rotate(720deg);opacity:0}
+}
+
+/* SITE */
+.site{position:relative;z-index:10}
+
+/* HEADER */
+header{
+  display:flex;align-items:center;gap:14px;padding:14px 32px;
+  background:linear-gradient(90deg,rgba(3,3,10,.98),rgba(12,4,28,.95),rgba(3,3,10,.98));
+  border-bottom:2px solid var(--gold);
+  position:sticky;top:0;z-index:200;
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 40px rgba(212,160,23,.14),0 4px 24px rgba(123,47,255,.1)
+}
+.logo-wrap{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-emoji{font-size:2.1rem;filter:drop-shadow(0 0 10px var(--gold));animation:eglow 3s ease-in-out infinite}
+@keyframes eglow{0%,100%{filter:drop-shadow(0 0 8px var(--gold))}50%{filter:drop-shadow(0 0 22px var(--gold2))}}
+.logo-box{
+  background:rgba(212,160,23,.07);border:1px solid var(--border);
+  border-radius:6px;padding:5px 16px;line-height:1.35
+}
+.logo-box .ln{
+  font-family:'Cinzel Decorative',serif;font-size:.92rem;font-weight:900;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:2px;white-space:nowrap
+}
+.logo-box .ls{font-size:.58rem;color:rgba(212,160,23,.45);letter-spacing:4px}
+.hdr-c{flex:1;text-align:center}
+.hdr-c h1{
+  font-family:'Cinzel Decorative',serif;font-size:1.55rem;font-weight:900;
+  background:linear-gradient(120deg,var(--gold2),#fff 40%,var(--gold2) 70%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;letter-spacing:3px;animation:shimmer 4s linear infinite
+}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+.hdr-c .sub{font-size:.62rem;color:rgba(212,160,23,.38);letter-spacing:4px;margin-top:2px}
+
+/* MAIN */
+main{max-width:1060px;margin:0 auto;padding:34px 18px 80px}
+
+/* HERO */
+.hero{
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;
+  padding:30px 34px;text-align:center;margin-bottom:26px;
+  position:relative;overflow:hidden;backdrop-filter:blur(22px);
+  box-shadow:0 0 50px rgba(123,47,255,.06),inset 0 1px 0 rgba(212,160,23,.1)
+}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,160,23,.05),transparent 65%);pointer-events:none}
+.hero-title{
+  font-family:'Cinzel Decorative',serif;font-size:2.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold2) 35%,#fff 50%,var(--gold2) 70%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:4px;animation:hglow 3s ease-in-out infinite
+}
+@keyframes hglow{0%,100%{filter:drop-shadow(0 0 12px rgba(212,160,23,.38))}50%{filter:drop-shadow(0 0 26px rgba(240,192,64,.62))}}
+.hdiv{width:180px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:13px auto}
+.hero p{color:rgba(255,255,255,.3);font-size:.8rem;letter-spacing:3px;text-transform:uppercase}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+.scard{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:24px 26px;backdrop-filter:blur(18px);
+  position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s
+}
+.scard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(212,160,23,.15)}
+.scard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--accent))}
+.slabel{
+  font-family:'Orbitron',monospace;font-size:.64rem;color:var(--gold);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:12px;opacity:.8
+}
+.sval{
+  font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;
+  color:var(--white);text-shadow:0 0 16px rgba(212,160,23,.35);
+  min-height:2.4rem;display:flex;align-items:center
+}
+.sval.dim{font-size:.82rem;color:rgba(212,160,23,.4);letter-spacing:2px;animation:pulse 1.8s ease infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* login text - tulisan biasa */
+.login-txt{
+  margin-top:0;
+  font-family:'Rajdhani',sans-serif;font-size:.95rem;font-weight:600;
+  color:#ffffff;letter-spacing:1px;
+  text-align:center;width:100%;
+}
+
+.lupdate{display:none}
+
+/* uptime */
+.uptime-wrap{display:flex;flex-direction:column;gap:6px}
+.uptime-big{font-family:'Orbitron',monospace;font-size:1.65rem;font-weight:900;color:var(--white);text-shadow:0 0 16px rgba(212,160,23,.35)}
+.uptime-bar-bg{width:100%;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;margin-top:4px}
+.uptime-bar{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;transition:width 1s ease}
+
+/* BY REY REY BANNER */
+.by-banner{
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:22px 28px;margin-bottom:26px;
+  backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(212,160,23,.1)
+}
+.by-banner::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 0% 50%,rgba(212,160,23,.06),transparent 60%);
+  pointer-events:none
+}
+.by-left{display:flex;flex-direction:column;gap:4px}
+.by-ps-name{
+  font-family:'Cinzel Decorative',serif;font-size:1.5rem;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold2) 40%,#fff 55%,var(--gold2) 75%,var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:3px;animation:hglow 3s ease-in-out infinite
+}
+.by-label{
+  font-family:'Orbitron',monospace;font-size:.62rem;
+  color:rgba(212,160,23,.45);letter-spacing:3px;text-transform:uppercase
+}
+.by-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px
+}
+.by-made{font-size:.7rem;color:rgba(255,255,255,.25);letter-spacing:2px;text-transform:uppercase;font-family:'Orbitron',monospace}
+.by-author{
+  font-family:'Cinzel Decorative',serif;font-size:1.1rem;font-weight:900;
+  background:linear-gradient(90deg,var(--accent),#c9a7ff,var(--accent));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:2px;animation:shimmer 5s linear infinite;background-size:200%
+}
+.by-crown{font-size:1.4rem;filter:drop-shadow(0 0 8px var(--gold));animation:eglow 2.5s ease-in-out infinite}
+.by-divider{width:1px;height:50px;background:linear-gradient(180deg,transparent,var(--border),transparent)}
+
+/* SEC TITLE */
+.sec{
+  font-family:'Cinzel Decorative',serif;font-size:.95rem;color:var(--gold);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:16px;
+  display:flex;align-items:center;gap:12px
+}
+.sec::before,.sec::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* TOP WORLD */
+.top-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:26px}
+.wc{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:14px 10px;text-align:center;backdrop-filter:blur(16px);transition:all .3s
+}
+.wc:hover{transform:translateY(-4px);box-shadow:0 0 18px rgba(212,160,23,.2);border-color:var(--gold)}
+.wc.r1{border-top:3px solid #ffd700}.wc.r2{border-top:3px solid #c0c0c0}
+.wc.r3{border-top:3px solid #cd7f32}.wc.r4,.wc.r5{border-top:3px solid rgba(155,89,255,.55)}
+.wrank{font-family:'Orbitron',monospace;font-size:1.2rem;font-weight:900;margin-bottom:5px}
+.r1 .wrank{color:#ffd700;text-shadow:0 0 10px rgba(255,215,0,.45)}
+.r2 .wrank{color:#c0c0c0}.r3 .wrank{color:#cd7f32}
+.r4 .wrank,.r5 .wrank{color:rgba(155,89,255,.8)}
+.wname{font-size:.76rem;font-weight:700;color:var(--white);letter-spacing:1px;
+  text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.wplayers{font-family:'Orbitron',monospace;font-size:.58rem;color:rgba(212,160,23,.55)}
+.wc.loading .wname,.wc.loading .wplayers{color:rgba(255,255,255,.2);animation:pulse 1.5s ease infinite}
+
+/* SERVER WORLDS */
+.wlist{display:flex;flex-direction:column;gap:8px;margin-bottom:26px}
+.wrow{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);border:1px solid var(--border);border-radius:9px;
+  padding:12px 18px;backdrop-filter:blur(12px);transition:all .3s
+}
+.wrow:hover{border-color:var(--gold);background:rgba(212,160,23,.03);transform:translateX(5px);box-shadow:-4px 0 0 var(--gold)}
+.wnum{font-family:'Orbitron',monospace;font-size:.68rem;color:var(--gold);width:22px;flex-shrink:0}
+.wrow-name{font-weight:700;font-size:.92rem;letter-spacing:2px;color:var(--white);flex:1;text-transform:uppercase}
+.badge{font-size:.62rem;padding:3px 10px;border-radius:20px;letter-spacing:1px;white-space:nowrap}
+.bs{background:rgba(46,204,113,.09);color:#2ecc71;border:1px solid rgba(46,204,113,.22)}
+.bsh{background:rgba(212,160,23,.09);color:var(--gold);border:1px solid var(--border)}
+.bv{background:rgba(52,152,219,.09);color:#3498db;border:1px solid rgba(52,152,219,.22)}
+.br{background:rgba(155,89,182,.09);color:#9b59b6;border:1px solid rgba(155,89,182,.22)}
+.bb{background:rgba(231,76,60,.09);color:var(--red2);border:1px solid rgba(231,76,60,.22)}
+.bo{background:rgba(123,47,255,.09);color:#a07bff;border:1px solid rgba(123,47,255,.22)}
+
+/* HTP */
+.htp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:28px}
+.hcard{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:22px 20px;backdrop-filter:blur(18px);
+  transition:all .3s;text-align:center;position:relative;overflow:hidden
+}
+.hcard::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(212,160,23,.035),transparent 60%);pointer-events:none}
+.hcard:hover{transform:translateY(-4px);box-shadow:0 10px 34px rgba(212,160,23,.11);border-color:rgba(212,160,23,.42)}
+.hico{font-size:1.9rem;margin-bottom:8px;display:block}
+.hcard h3{font-family:'Orbitron',monospace;font-size:.7rem;color:var(--gold);letter-spacing:2px;margin-bottom:7px;text-transform:uppercase}
+.hcard p{font-size:.79rem;color:rgba(255,255,255,.4);line-height:1.55;margin-bottom:11px}
+.codebox{
+  background:rgba(0,0,0,.4);border:1px solid rgba(212,160,23,.14);border-radius:6px;
+  padding:7px 10px;font-size:.62rem;color:rgba(255,255,255,.4);
+  font-family:'Orbitron',monospace;margin-bottom:10px;text-align:left;
+  word-break:break-all;line-height:1.65
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border:none;border-radius:8px;padding:9px 20px;width:100%;
+  font-family:'Orbitron',monospace;font-size:.68rem;font-weight:700;
+  cursor:pointer;letter-spacing:1px;transition:all .3s;text-decoration:none
+}
+.btn:hover{transform:scale(1.04)}
+.btn:active{transform:scale(.97)}
+.bdl{background:linear-gradient(135deg,#6b0000,var(--red2));color:#fff;box-shadow:0 4px 16px rgba(231,76,60,.22)}
+.bcp{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;box-shadow:0 4px 16px rgba(212,160,23,.22)}
+.bapk{
+  background:linear-gradient(135deg,var(--purple),var(--accent));color:#fff;
+  font-size:.82rem;padding:13px 34px;width:auto;
+  box-shadow:0 4px 22px rgba(106,31,208,.28)
+}
+.apk-wrap{text-align:center;margin-bottom:28px}
+
+/* FAQ */
+.flist{display:flex;flex-direction:column;gap:8px;margin-bottom:34px}
+.fi{background:var(--panel);border:1px solid var(--border);border-radius:10px;overflow:hidden;backdrop-filter:blur(12px);transition:border-color .3s}
+.fi.open{border-color:rgba(212,160,23,.5)}
+.fq{
+  width:100%;background:none;border:none;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;cursor:pointer;color:var(--white);
+  font-family:'Rajdhani',sans-serif;font-size:.88rem;font-weight:700;
+  text-align:left;letter-spacing:.3px;transition:background .3s;gap:10px
+}
+.fq:hover{background:rgba(212,160,23,.03)}
+.farr{
+  width:25px;height:25px;background:rgba(212,160,23,.08);
+  border:1px solid var(--border);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;color:var(--gold);flex-shrink:0;transition:all .35s
+}
+.fi.open .farr{background:var(--gold);color:#000;transform:rotate(90deg)}
+.fans{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 18px}
+.fi.open .fans{max-height:280px;padding:0 18px 14px}
+.fans p{font-size:.84rem;color:rgba(255,255,255,.52);line-height:1.72;padding-top:10px;border-top:1px solid rgba(212,160,23,.08)}
+.fans strong{color:var(--gold)}
+
+/* TOASTS */
+.toast-cp{
+  position:fixed;top:68px;left:50%;transform:translateX(-50%) translateY(-14px);
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#000;padding:8px 22px;border-radius:26px;
+  font-family:'Orbitron',monospace;font-size:.72rem;font-weight:700;letter-spacing:2px;
+  opacity:0;pointer-events:none;z-index:999;transition:all .3s
+}
+.toast-cp.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* FOOTER */
+footer{
+  text-align:center;padding:22px;
+  border-top:1px solid var(--border);
+  color:rgba(255,255,255,.15);font-size:.68rem;letter-spacing:2px
+}
+footer span{color:var(--gold);opacity:.5}
+footer .by{color:rgba(155,89,255,.4);font-size:.62rem;margin-top:4px}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  header{padding:11px 13px;gap:8px}
+  .hdr-c h1{font-size:1rem}
+  .hero-title{font-size:1.65rem}
+  .stats-grid{grid-template-columns:1fr}
+  .top-grid{grid-template-columns:repeat(3,1fr)}
+  .htp-grid{grid-template-columns:1fr}
+  main{padding:16px 11px 60px}
+  .logo-box .ln{font-size:.8rem}
+  .by-banner{flex-direction:column;align-items:flex-start;gap:14px}
+  .by-divider{display:none}
+  .by-right{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-fixed"></div>
+<div class="bg-grid"></div>
+<div id="ptc-box"></div>
+<div class="toast-cp" id="tCopy">✓ TERSALIN!</div>
+
+
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <span class="logo-emoji">📜</span>
+    <div class="logo-box">
+      <div class="ln">LUXORIA - PS</div>
+      <div class="ls">Private Server</div>
+    </div>
+  </div>
+  <div class="hdr-c">
+    <h1>LUXORIA - PS</h1>
+    <div class="sub">⚔ Growtopia Private Server ⚔</div>
+  </div>
+</header>
+
+<div class="site">
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-title">LUXORIA - PS</div>
+    <div class="hdiv"></div>
+    <p>⚡ Growtopia Private Server ⚡</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="scard" style="display:flex;flex-direction:column;justify-content:center;min-height:120px">
+      <div class="slabel">🟢 Online Players</div>
+      <div class="sval dim" id="statPlayers">MEMUAT...</div>
+      <div class="login-txt" id="loginTxt" style="display:none">Login Luxoria - PS</div>
+    </div>
+    <div class="scard">
+      <div class="slabel">⏱ How Long Up</div>
+      <div class="uptime-wrap">
+        <div class="uptime-big" id="statUptime">--:--:--</div>
+        <div class="uptime-bar-bg"><div class="uptime-bar" id="uptimeBar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BY REY REY BANNER -->
+  <div class="by-banner">
+    <div class="by-left">
+      <div class="by-label">Growtopia Private Server</div>
+      <div class="by-ps-name">LUXORIA - PS</div>
+    </div>
+    <div class="by-divider"></div>
+    <div class="by-right">
+      <div class="by-made">Made &amp; Owned by</div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="by-crown">👑</span>
+        <span class="by-author">Rey Rey</span>
+      </div>
+      <div style="font-size:.6rem;color:rgba(255,255,255,.18);font-family:'Orbitron',monospace;letter-spacing:2px;margin-top:2px">FOUNDER · ADMIN</div>
+    </div>
+  </div>
+
+  <!-- TOP WORLD -->
+  <div class="sec">🏆 Top World</div>
+  <div class="top-grid">
+    <div class="wc r1"><div class="wrank">#1</div><div class="wname" id="w1n">START</div><div class="wplayers" id="w1p">Spawn</div></div>
+    <div class="wc r2"><div class="wrank">#2</div><div class="wname" id="w2n">VEND</div><div class="wplayers" id="w2p">Vendor</div></div>
+    <div class="wc r3"><div class="wrank">#3</div><div class="wname" id="w3n">SHOP</div><div class="wplayers" id="w3p">Store</div></div>
+    <div class="wc r4"><div class="wrank">#4</div><div class="wname" id="w4n">REC</div><div class="wplayers" id="w4p">Recreation</div></div>
+    <div class="wc r5"><div class="wrank">#5</div><div class="wname" id="w5n">BFG</div><div class="wplayers" id="w5p">BFG Zone</div></div>
+  </div>
+
+  <!-- SERVER WORLDS -->
+  <div class="sec">🌍 Server World</div>
+  <div class="wlist">
+    <div class="wrow"><span class="wnum">01</span><span class="wrow-name">START</span><span class="badge bs">Spawn World</span></div>
+    <div class="wrow"><span class="wnum">02</span><span class="wrow-name">SHOP</span><span class="badge bsh">Item Store</span></div>
+    <div class="wrow"><span class="wnum">03</span><span class="wrow-name">VEND</span><span class="badge bv">Vendor Area</span></div>
+    <div class="wrow"><span class="wnum">04</span><span class="wrow-name">REC</span><span class="badge br">Recreation</span></div>
+    <div class="wrow"><span class="wnum">05</span><span class="wrow-name">BFG</span><span class="badge bb">BFG Zone</span></div>
+    <div class="wrow"><span class="wnum">06+</span><span class="wrow-name">DLL & Lainnya</span><span class="badge bo">Explore!</span></div>
+  </div>
+
+  <!-- HOW TO PLAY -->
+  <div class="sec">🎮 How To Play</div>
+  <div class="htp-grid">
+    <div class="hcard">
+      <span class="hico">📡</span>
+      <h3>Download VHost</h3>
+      <p>Download file <strong style="color:var(--gold)">Luxoriaps.txt</strong> untuk konfigurasi VHost LUXORIA-PS di perangkatmu.</p>
+      <a class="btn bdl" href="https://www.mediafire.com/file/k6wyg1nl2elssrz/Luxoriaps.txt/file" target="_blank" onclick="playSound()">⬇ DOWNLOAD VHOST</a>
+    </div>
+    <div class="hcard">
+      <span class="hico">🤖</span>
+      <h3>PTunnel (Android)</h3>
+      <p>Copy link PTunnel Android, lalu buka di browser untuk mengkonfigurasi tunnel server.</p>
+      <div class="codebox">https://dash.gtps.cloud/android/3981</div>
+      <button class="btn bcp" onclick="copyText('https://dash.gtps.cloud/android/3981')">📋 COPY LINK</button>
+    </div>
+    <div class="hcard">
+      <span class="hico">🍎</span>
+      <h3>iOS (Surge 5)</h3>
+      <p>Untuk pengguna iOS dengan Surge 5. Copy link di bawah dan import ke Surge 5 kamu.</p>
+      <div class="codebox">https://dash.gtps.cloud/ios/3981</div>
+      <button class="btn bcp" onclick="copyText('https://dash.gtps.cloud/ios/3981')">📋 COPY LINK</button>
+    </div>
+    <div class="hcard">
+      <span class="hico">🪟</span>
+      <h3>Windows (Hosts File)</h3>
+      <p>Tambahkan ke <code style="color:var(--gold);font-size:.72rem">C:\Windows\System32\drivers\etc\hosts</code></p>
+      <div class="codebox" style="font-size:.59rem">
+        91.134.85.13 growtopia1.com<br>
+        91.134.85.13 growtopia2.com<br>
+        91.134.85.13 www.growtopia1.com<br>
+        91.134.85.13 www.growtopia2.com
+      </div>
+      <button class="btn bcp" onclick="copyText('91.134.85.13 growtopia1.com\n91.134.85.13 growtopia2.com\n91.134.85.13 www.growtopia1.com\n91.134.85.13 www.growtopia2.com')">📋 COPY HOSTS</button>
+    </div>
+  </div>
+
+  <!-- APK -->
+  <div class="apk-wrap">
+    <a class="btn bapk" href="https://www.mediafire.com/file/o6r03qhu4kmi6l5/gtpscloud.apk/file" target="_blank" onclick="playSound()">
+      📱 DOWNLOAD APK GROWTOPIA
+    </a>
+  </div>
+
+  <!-- FAQ -->
+  <div class="sec">❓ FAQ — Tentang LUXORIA-PS</div>
+  <div class="flist">
+    <div class="fi" id="f1">
+      <button class="fq" onclick="tog('f1')"><span>Apakah GrowSoft itu aman?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>✅ Ya! <strong>GrowSoft sangat aman</strong> digunakan. Platform ini telah melalui berbagai pengujian keamanan dan dirancang untuk melindungi setiap penggunanya. Tidak ada laporan kebocoran data maupun aktivitas berbahaya.</p></div>
+    </div>
+    <div class="fi" id="f2">
+      <button class="fq" onclick="tog('f2')"><span>Apakah LUXORIA - PS adalah GTPS yang aman?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>✅ <strong>Ya, LUXORIA-PS sangat aman.</strong> Tidak ada pencurian data sama sekali. Keamanan server dijaga sangat baik — tidak ada kebocoran data, tidak ada eksploitasi akun, dan privasi setiap player terjamin penuh.</p></div>
+    </div>
+    <div class="fi" id="f3">
+      <button class="fq" onclick="tog('f3')"><span>Apakah LUXORIA - PS memiliki kasus Cyber Bullying?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>🚫 <strong style="color:#2ecc71">Tidak sama sekali!</strong> LUXORIA-PS bebas dari cyber bullying. Berbeda jauh dengan aplikasi seperti TikTok yang penuh konten negatif, server kami punya moderasi ketat dan tindakan bullying langsung ditindak oleh admin.</p></div>
+    </div>
+    <div class="fi" id="f4">
+      <button class="fq" onclick="tog('f4')"><span>Apakah LUXORIA - PS bisa dimainkan gratis?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>✅ <strong>100% Gratis!</strong> LUXORIA-PS dapat dimainkan tanpa biaya apapun. Cukup download aplikasi dan ikuti panduan How-To-Play di atas, langsung bisa bergabung bersama player lainnya!</p></div>
+    </div>
+    <div class="fi" id="f5">
+      <button class="fq" onclick="tog('f5')"><span>Apakah akun saya aman saat server maintenance?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>✅ <strong>Pasti aman!</strong> Data akun tersimpan dengan enkripsi. Saat maintenance, semua data termasuk item, lock, dan progress game tetap tersimpan dan tidak akan hilang sama sekali.</p></div>
+    </div>
+    <div class="fi" id="f6">
+      <button class="fq" onclick="tog('f6')"><span>Bagaimana cara menghubungi admin jika ada masalah?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>💬 Hubungi admin via in-game dengan command <code style="background:rgba(212,160,23,.1);padding:1px 5px;border-radius:4px;color:var(--gold)">/msg [nama_admin]</code>. Tim admin siap membantu 24 jam!</p></div>
+    </div>
+    <div class="fi" id="f7">
+      <button class="fq" onclick="tog('f7')"><span>Apakah ada event atau update rutin di server?</span><span class="farr">▶</span></button>
+      <div class="fans"><p>🎉 <strong>Ya!</strong> LUXORIA-PS rutin mengadakan event seru, update item baru, dan konten eksklusif yang tidak ada di server lain. Pantau terus info terbaru dari admin!</p></div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+
+
+<script>
+// ── PARTICLES ──
+(()=>{
+  const box=document.getElementById('ptc-box');
+  const cols=['#d4a017','#f0c040','#c0392b','#9b59ff','#a8d8ff'];
+  for(let i=0;i<28;i++){
+    const p=document.createElement('div');p.className='ptc';
+    const s=Math.random()*3.5+1.5;
+    Object.assign(p.style,{
+      width:s+'px',height:s+'px',left:Math.random()*100+'%',
+      background:cols[Math.floor(Math.random()*cols.length)],
+      opacity:Math.random()*.3+.08,
+      animationDuration:(Math.random()*13+8)+'s',
+      animationDelay:(Math.random()*11)+'s'
+    });
+    box.appendChild(p);
+  }
+})();
+
+// ── SOUND ──
+function playSound(){
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const master=ctx.createGain();
+    master.gain.setValueAtTime(.3,ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+1.1);
+    master.connect(ctx.destination);
+    [{t:'sawtooth',f:175,st:0,d:1},{t:'square',f:255,st:.04,d:.9},
+     {t:'sawtooth',f:330,st:.08,d:.8},{t:'triangle',f:410,st:0,d:1.1},{t:'square',f:135,st:.12,d:.7}
+    ].forEach(w=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type=w.t;
+      o.frequency.setValueAtTime(w.f,ctx.currentTime+w.st);
+      o.frequency.exponentialRampToValueAtTime(w.f*1.75,ctx.currentTime+w.st+.14);
+      o.frequency.exponentialRampToValueAtTime(w.f*.55,ctx.currentTime+w.st+w.d);
+      g.gain.setValueAtTime(.16,ctx.currentTime+w.st);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+w.st+w.d);
+      o.connect(g);g.connect(master);
+      o.start(ctx.currentTime+w.st);o.stop(ctx.currentTime+w.st+w.d+.1);
+    });
+  }catch(e){}
+}
+
+// ── COPY ──
+function copyText(txt){
+  playSound();
+  const show=()=>{
+    const t=document.getElementById('tCopy');
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),1800);
+  };
+  navigator.clipboard.writeText(txt).then(show).catch(()=>{
+    const ta=document.createElement('textarea');
+    ta.value=txt;document.body.appendChild(ta);ta.select();
+    document.execCommand('copy');document.body.removeChild(ta);show();
+  });
+}
+
+// ── FAQ ──
+function tog(id){
+  playSound();
+  const el=document.getElementById(id);
+  const was=el.classList.contains('open');
+  document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));
+  if(!was)el.classList.add('open');
+}
+
+// ── UPTIME CLOCK ──
+let serverStartMs=null;
+function tickUptime(){
+  if(serverStartMs===null)return;
+  const diff=Math.floor((Date.now()-serverStartMs)/1000);
+  const h=Math.floor(diff/3600),m=Math.floor((diff%3600)/60),s=diff%60;
+  document.getElementById('statUptime').textContent=
+    String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  document.getElementById('uptimeBar').style.width=Math.min((diff/86400)*100,100)+'%';
+}
+setInterval(tickUptime,1000);
+// Mulai uptime dari 0 langsung saat load
+window.addEventListener('load',()=>{ serverStartMs=Date.now(); tickUptime(); });
+
+// ── API FETCH (ID 3981) ──
+const ENDPOINTS=[
+  'https://dash.gtps.cloud/api/server/3981',
+  'https://dash.gtps.cloud/api/servers/3981',
+  'https://dash.gtps.cloud/api/v1/server/3981',
+  'https://api.gtps.cloud/server/3981',
+];
+
+async function tryFetch(url){
+  const r=await fetch(url,{mode:'cors',cache:'no-cache'});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+
+function applyData(d){
+  const players=d.online_players??d.players??d.online_count??d.online??d.count??null;
+  const pe=document.getElementById('statPlayers');
+  pe.className='sval';
+  pe.textContent=(players!==null)?String(players)+' Players':'0 Players';
+  document.getElementById('loginTxt').style.display='none';
+
+  const upSec=d.uptime??d.uptime_seconds??d.uptimeSeconds??null;
+  if(upSec!==null&&typeof upSec==='number'){
+    serverStartMs=Date.now()-(upSec*1000);tickUptime();
+  }
+
+  // Top worlds dari API jika ada
+  const worlds=d.top_worlds??d.worlds??d.topWorlds??d.top??[];
+  const defaultWorlds=[
+    {name:'START',sub:'Spawn'},{name:'VEND',sub:'Vendor'},
+    {name:'SHOP',sub:'Store'},{name:'REC',sub:'Recreation'},{name:'BFG',sub:'BFG Zone'}
+  ];
+  for(let i=1;i<=5;i++){
+    const w=worlds[i-1];
+    const def=defaultWorlds[i-1];
+    document.getElementById('w'+i+'n').textContent=w?(w.name||w.world_name||w.world||def.name):def.name;
+    document.getElementById('w'+i+'p').textContent=w?(w.players??w.player_count??w.count??def.sub)+' players':def.sub;
+  }
+
+  const now=new Date();
+}
+
+function showFallback(){
+  const pe=document.getElementById('statPlayers');
+  pe.className='sval';
+  pe.textContent='';
+  document.getElementById('loginTxt').style.display='block';
+  if(serverStartMs===null){serverStartMs=Date.now();tickUptime();}
+}
+
+async function loadAll(){
+  const pe=document.getElementById('statPlayers');
+  pe.className='sval dim';pe.textContent='MEMUAT...';
+  document.getElementById('loginTxt').style.display='none';
+  let ok=false;
+  for(const url of ENDPOINTS){
+    try{const d=await tryFetch(url);applyData(d);ok=true;break;}catch(e){}
+  }
+  if(!ok)showFallback();
+}
+
+window.addEventListener('load',()=>{ setTimeout(loadAll,500); });
+setInterval(loadAll,60000);
+</script>
+</body>
+</html>
